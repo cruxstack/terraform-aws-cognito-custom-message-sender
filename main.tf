@@ -334,7 +334,7 @@ removed {
 data "buildkit_context" "sender" {
   count = local.sender_enabled ? 1 : 0
 
-  path = abspath("${path.module}/assets/sender")
+  path = "${path.module}/assets/sender"
 }
 
 # the go sender (cruxstack/cognito-custom-message-sender-go) built at
@@ -342,7 +342,7 @@ data "buildkit_context" "sender" {
 resource "buildkit_artifact" "sender" {
   count = local.sender_enabled ? 1 : 0
 
-  build_context     = abspath("${path.module}/assets/sender")
+  build_context     = "${path.module}/assets/sender"
   dockerfile        = "Dockerfile"
   target            = "package"
   artifact_src_path = "/tmp/package.zip"

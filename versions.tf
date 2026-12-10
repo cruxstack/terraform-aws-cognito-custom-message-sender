@@ -8,7 +8,7 @@ terraform {
     }
     buildkit = {
       source  = "cruxstack/buildkit"
-      version = ">= 0.0.2"
+      version = ">= 0.0.3"
     }
 
     # transitional: only for `removed` block of pre-buildkit artifact modules

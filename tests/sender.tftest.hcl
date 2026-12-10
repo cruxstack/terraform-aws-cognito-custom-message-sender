@@ -57,6 +57,11 @@ run "email_only" {
   }
 
   assert {
+    condition     = !startswith(buildkit_artifact.sender[0].build_context, "/")
+    error_message = "build_context should be relative, so a plan from another checkout path doesn't rebuild"
+  }
+
+  assert {
     condition     = aws_lambda_function.email_msg_sender[0].runtime == "provided.al2023" && aws_lambda_function.email_msg_sender[0].architectures[0] == "arm64"
     error_message = "the email sender should run the go binary on arm64"
   }
