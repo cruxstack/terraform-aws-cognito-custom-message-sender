@@ -297,23 +297,6 @@ resource "terraform_data" "sms_msg_sender_policy" {
   }
 }
 
-# transitional: forget pre-buildkit artifact modules from state on upgrade
-removed {
-  from = module.sms_msg_sender_code
-
-  lifecycle {
-    destroy = false
-  }
-}
-
-removed {
-  from = module.email_msg_sender_code
-
-  lifecycle {
-    destroy = false
-  }
-}
-
 # transitional: v3 built one artifact per sender; v4 builds one for both
 removed {
   from = buildkit_artifact.sms_msg_sender

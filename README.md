@@ -40,7 +40,8 @@ module "user_pool" {
 }
 ```
 
-The machine running Terraform needs Docker and network access to GitHub. Both
+The machine running Terraform needs a BuildKit endpoint, such as Docker Desktop,
+OrbStack or `BUILDKIT_HOST`, and network access to GitHub. Both
 Lambdas run
 [cognito-custom-message-sender-go](https://github.com/cruxstack/cognito-custom-message-sender-go),
 built from source at `sender_version`.
